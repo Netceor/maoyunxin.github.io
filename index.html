@@ -1,0 +1,2430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yunxin Mao | Personal Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== CSS Variables & Reset ===== */
+    :root {
+      --bg-primary: #faf9f7;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-code: #f4f1ec;
+      --text-primary: #1a1a2e;
+      --text-secondary: #4a4a68;
+      --text-muted: #8888a0;
+      --accent: #5b6abf;
+      --accent-light: #7b88d4;
+      --accent-glow: rgba(91, 106, 191, 0.15);
+      --accent-warm: #c9926b;
+      --border: rgba(0, 0, 0, 0.06);
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 20px rgba(0,0,0,0.06);
+      --shadow-lg: 0 8px 40px rgba(0,0,0,0.08);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #0f0f1a;
+      --bg-secondary: #1a1a2e;
+      --bg-card: #1e1e35;
+      --bg-code: #252540;
+      --text-primary: #e8e8f0;
+      --text-secondary: #b0b0cc;
+      --text-muted: #686888;
+      --accent: #7b88d4;
+      --accent-light: #9aa3e0;
+      --accent-glow: rgba(123, 136, 212, 0.2);
+      --accent-warm: #d4a57b;
+      --border: rgba(255, 255, 255, 0.06);
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
+      --shadow-md: 0 4px 20px rgba(0,0,0,0.3);
+      --shadow-lg: 0 8px 40px rgba(0,0,0,0.4);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== Scrollbar ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+    /* ===== Navigation ===== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 0 2rem;
+      transition: var(--transition);
+    }
+
+    .nav.scrolled {
+      background: var(--bg-secondary);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: var(--transition);
+      border-radius: 1px;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      cursor: pointer;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: var(--transition);
+    }
+
+    .theme-toggle:hover {
+      background: var(--accent-glow);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .lang-toggle {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      cursor: pointer;
+      height: 38px;
+      padding: 0 0.7rem;
+      border-radius: 19px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: var(--transition);
+      letter-spacing: 0.02em;
+      gap: 0.3rem;
+      white-space: nowrap;
+    }
+
+    .lang-toggle:hover {
+      background: var(--accent-glow);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .lang-toggle .lang-icon {
+      font-size: 0.9rem;
+      line-height: 1;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+      animation: float 20s ease-in-out infinite;
+    }
+
+    .hero-bg .orb-1 {
+      width: 500px;
+      height: 500px;
+      background: linear-gradient(135deg, #5b6abf, #8b5cf6);
+      top: -10%;
+      right: -5%;
+      animation-delay: 0s;
+    }
+
+    .hero-bg .orb-2 {
+      width: 400px;
+      height: 400px;
+      background: linear-gradient(135deg, #c9926b, #e8b88a);
+      bottom: -10%;
+      left: -5%;
+      animation-delay: -7s;
+    }
+
+    .hero-bg .orb-3 {
+      width: 300px;
+      height: 300px;
+      background: linear-gradient(135deg, #5b9bbf, #5bc9bf);
+      top: 40%;
+      left: 30%;
+      animation-delay: -14s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -30px) scale(1.05); }
+      66% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-text h1 .highlight {
+      background: linear-gradient(135deg, var(--accent), var(--accent-warm));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-text .subtitle {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      max-width: 500px;
+      line-height: 1.8;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-tags .tag {
+      padding: 0.4rem 1rem;
+      background: var(--accent-glow);
+      color: var(--accent);
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      border: 1px solid rgba(91, 106, 191, 0.15);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .hero-social {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+    }
+
+    .hero-social a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .hero-social a:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(91, 106, 191, 0.3);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.8rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(91, 106, 191, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(91, 106, 191, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-card {
+      background: var(--bg-card);
+      border-radius: 24px;
+      padding: 2.5rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 400px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-warm));
+    }
+
+    .hero-card .avatar-wrapper {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-warm));
+      padding: 3px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .hero-card .avatar-wrapper .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .hero-card .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      text-align: center;
+    }
+
+    .hero-card .card-title {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+      text-align: center;
+    }
+
+    .hero-card .card-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-card .stat {
+      text-align: center;
+    }
+
+    .hero-card .stat-value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .hero-card .stat-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== Section Common ===== */
+    .section {
+      padding: 6rem 2rem;
+    }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      margin-bottom: 3.5rem;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 20px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 1px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      line-height: 1.8;
+    }
+
+    /* ===== About Section ===== */
+    .about { background: var(--bg-secondary); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+      line-height: 1.9;
+    }
+
+    .about-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: var(--transition);
+    }
+
+    .info-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+
+    .info-card .info-icon {
+      font-size: 1.6rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .info-card .info-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.3rem;
+    }
+
+    .info-card .info-value {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* ===== Research / Publications ===== */
+    .publications-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .pub-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem 2rem;
+      transition: var(--transition);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .pub-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+
+    .pub-card .pub-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+      line-height: 1.5;
+    }
+
+    .pub-card .pub-authors {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .pub-card .pub-venue {
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .pub-card .pub-cite {
+      text-align: center;
+      padding: 0.8rem 1.2rem;
+      background: var(--accent-glow);
+      border-radius: var(--radius-sm);
+      min-width: 70px;
+    }
+
+    .pub-card .pub-cite .cite-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .pub-card .pub-cite .cite-label {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .pub-more {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    /* ===== Skills / Expertise ===== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: var(--transition);
+      text-align: center;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+
+    .skill-card .skill-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .skill-card .skill-name {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-card .skill-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ===== Blog Section ===== */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .blog-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: var(--transition);
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--accent);
+    }
+
+    .blog-card .blog-cover {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .blog-card:nth-child(1) .blog-cover { background: linear-gradient(135deg, #5b6abf22, #8b5cf622); }
+    .blog-card:nth-child(2) .blog-cover { background: linear-gradient(135deg, #c9926b22, #e8b88a22); }
+    .blog-card:nth-child(3) .blog-cover { background: linear-gradient(135deg, #5b9bbf22, #5bc9bf22); }
+
+    .blog-card .blog-body {
+      padding: 1.5rem;
+    }
+
+    .blog-card .blog-category {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+
+    .blog-card .blog-title {
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 0.6rem;
+      line-height: 1.4;
+    }
+
+    .blog-card .blog-excerpt {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ===== Timeline ===== */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 2rem;
+      padding-left: 2rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2rem;
+      top: 6px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg-primary);
+      border: 3px solid var(--accent);
+    }
+
+    .timeline-item:first-child::before {
+      background: var(--accent);
+    }
+
+    .timeline-year {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-title {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== Random Recommend Card ===== */
+    .recommend-section {
+      padding: 3rem 2rem 0;
+    }
+
+    .recommend-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .recommend-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      transition: var(--transition);
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .recommend-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-warm));
+    }
+
+    .recommend-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+
+    .recommend-badge {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.3rem 0.8rem;
+      background: var(--accent-glow);
+      color: var(--accent);
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .recommend-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .recommend-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .recommend-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .recommend-refresh {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .recommend-refresh:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .recommend-refresh.spinning svg {
+      animation: spin 0.5s ease;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* ===== Floating Interaction Bar ===== */
+    .interaction-bar {
+      position: fixed;
+      left: 1.5rem;
+      bottom: 50%;
+      transform: translateY(50%);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .interact-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      gap: 1px;
+    }
+
+    .interact-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: scale(1.1);
+      box-shadow: var(--shadow-md);
+    }
+
+    .interact-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .interact-btn .interact-count {
+      font-size: 0.55rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      line-height: 1;
+    }
+
+    .interact-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* ===== Feedback Modal ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(4px);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      width: 90%;
+      max-width: 460px;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(20px) scale(0.95);
+      transition: transform 0.3s ease;
+    }
+
+    .modal-overlay.open .modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1.3rem;
+      padding: 4px;
+      border-radius: 50%;
+      transition: var(--transition);
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: var(--accent-glow);
+      color: var(--accent);
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 0.5rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      margin-bottom: 0.8rem;
+      transition: var(--transition);
+    }
+
+    .modal-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .modal-textarea {
+      width: 100%;
+      height: 120px;
+      padding: 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      resize: vertical;
+      margin-bottom: 1rem;
+      transition: var(--transition);
+    }
+
+    .modal-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .modal-submit {
+      width: 100%;
+    }
+
+    /* ===== Guestbook / Messages Section ===== */
+    .guestbook-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .guestbook-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.3rem 1.5rem;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .guestbook-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .guestbook-card::before {
+      content: '\201C';
+      position: absolute;
+      top: 0.5rem;
+      right: 1rem;
+      font-size: 2.5rem;
+      color: var(--accent-glow);
+      font-family: 'Playfair Display', serif;
+      line-height: 1;
+    }
+
+    .guestbook-author {
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-bottom: 0.4rem;
+      color: var(--accent);
+    }
+
+    .guestbook-text {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .guestbook-time {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 0.6rem;
+    }
+
+    .guestbook-empty {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      padding: 2rem;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* ===== Contact / QR Section ===== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+      max-width: 500px;
+    }
+
+    .contact-email {
+      margin-top: -1.5rem;
+      margin-bottom: 2.5rem;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .contact-email a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .contact-email a:hover {
+      color: var(--accent-light);
+    }
+
+    .qr-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .qr-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+
+    .qr-img {
+      width: 180px;
+      height: 180px;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      margin-bottom: 1rem;
+    }
+
+    .qr-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+      padding: 4rem 2rem 2rem;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .footer-brand .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand .footer-logo span { color: var(--accent); }
+
+    .footer-brand .footer-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 300px;
+    }
+
+    .footer h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-links a:hover { color: var(--accent); }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 3rem auto 0;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .social-link {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .social-link:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* ===== Scroll Animations ===== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 900px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: center;
+      }
+
+      .hero-text h1 { font-size: 2.5rem; }
+      .hero-text .subtitle { margin: 0 auto 1.5rem; }
+      .hero-tags { justify-content: center; }
+      .hero-actions { justify-content: center; }
+      .hero-visual { order: -1; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .blog-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+
+      .hero-social { justify-content: center; }
+
+      .interaction-bar {
+        left: auto;
+        right: 1rem;
+        bottom: 5rem;
+        transform: none;
+      }
+
+      .nav-links { display: none; }
+      .mobile-toggle { display: block; }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: var(--bg-secondary);
+        padding: 1.5rem 2rem;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-md);
+      }
+
+      .section-title { font-size: 2rem; }
+      .pub-card { grid-template-columns: 1fr; }
+      .pub-card .pub-cite { text-align: left; display: flex; gap: 0.5rem; align-items: center; }
+    }
+
+    @media (max-width: 600px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .about-info { grid-template-columns: 1fr; }
+      .hero-text h1 { font-size: 2rem; }
+    }
+
+    /* ===== Scroll to top ===== */
+    .scroll-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 15px rgba(91, 106, 191, 0.3);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: var(--transition);
+      z-index: 100;
+    }
+
+    .scroll-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .scroll-top:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(91, 106, 191, 0.4);
+    }
+
+    /* ===== Typing Effect ===== */
+    .typing-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1em;
+      background: var(--accent);
+      margin-left: 2px;
+      animation: blink 0.8s infinite;
+      vertical-align: text-bottom;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* ===== Noise overlay ===== */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0.015;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">Yunxin<span>.</span>Mao</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#research" data-i18n="nav.research">Research</a></li>
+        <li><a href="#expertise" data-i18n="nav.expertise">Expertise</a></li>
+        <li><a href="#blog" data-i18n="nav.blog">Blog</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        <li>
+          <button class="lang-toggle" id="langToggle" data-i18n-title="lang.toggle" title="Switch Language">
+            <span class="lang-icon">&#127760;</span>
+            <span id="langLabel">EN</span>
+          </button>
+        </li>
+        <li>
+          <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+            <span id="themeIcon">&#9790;</span>
+          </button>
+        </li>
+      </ul>
+      <button class="mobile-toggle" id="mobileToggle">&#9776;</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>
+          <span data-i18n="hero.greeting">Hello, I'm</span><br/>
+          <span class="highlight">Yunxin Mao</span>
+        </h1>
+        <p class="subtitle" data-i18n-html="hero.subtitle">
+          Ph.D. student at National University of Defense Technology, 
+          exploring the frontiers of <strong>Causal Inference</strong>, 
+          AI and Machine Learning. Passionate about turning ideas into code and research into impact.
+        </p>
+        <div class="hero-tags">
+          <span class="tag" data-i18n="hero.tag.causal">Causal Inference</span>
+          <span class="tag" data-i18n="hero.tag.ml">Machine Learning</span>
+          <span class="tag">Python</span>
+          <span class="tag">AI</span>
+          <span class="tag" data-i18n="hero.tag.robotics">Robotics</span>
+        </div>
+        <div class="hero-actions">
+          <a href="https://scholar.google.com.hk/citations?user=sppsL4QAAAAJ" target="_blank" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span data-i18n="hero.btn.scholar">Google Scholar</span>
+          </a>
+          <a href="https://blog.csdn.net/Netceor" target="_blank" class="btn btn-secondary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span data-i18n="hero.btn.csdn">CSDN Blog</span>
+          </a>
+        </div>
+        <div class="hero-social">
+          <a href="https://xhslink.com/m/7ixU5xfmwTz" target="_blank" title="小红书">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-1v-1h1v1zm3.17-5.24c-.22.33-.53.58-.88.75-.35.17-.74.26-1.16.26-.52 0-.97-.13-1.33-.39-.36-.26-.6-.63-.72-1.09l1.08-.28c.06.25.18.44.35.57.17.13.39.19.64.19.24 0 .45-.06.63-.19.18-.13.27-.3.27-.52 0-.22-.1-.4-.29-.52-.19-.13-.47-.24-.83-.34-.49-.13-.87-.32-1.14-.57-.27-.25-.41-.57-.41-.97 0-.3.08-.56.24-.79.16-.23.38-.41.66-.53.28-.12.6-.18.94-.18.48 0 .88.12 1.19.35.31.23.52.56.63.97l-1.06.3c-.06-.22-.17-.39-.33-.51-.16-.12-.35-.18-.58-.18-.21 0-.39.06-.53.17-.14.11-.21.26-.21.44 0 .2.09.35.27.47.18.12.44.22.79.32.5.14.89.33 1.17.59.28.26.42.59.42.99 0 .32-.08.6-.25.84z"/></svg>
+          </a>
+          <a href="https://b23.tv/g2O58JK" target="_blank" title="Bilibili">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373z"/></svg>
+          </a>
+          <a href="https://www.taptap.cn/user/9174388?share_id=e3c8e891848f&utm_medium=share&utm_source=copylink" target="_blank" title="TapTap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </a>
+          <a href="mailto:yunxin.mao@foxmail.com" title="Email">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="avatar-wrapper">
+            <div class="avatar">Y</div>
+          </div>
+          <div class="card-name">Yunxin Mao</div>
+          <div class="card-title" data-i18n="hero.card.title">NUDT &middot; HPCL &middot; Causal Inference</div>
+          <div class="card-stats">
+            <div class="stat">
+              <div class="stat-value">70</div>
+              <div class="stat-label" data-i18n="hero.stat.citations">Citations</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value">17</div>
+              <div class="stat-label" data-i18n="hero.stat.papers">Papers</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value">5</div>
+              <div class="stat-label" data-i18n="hero.stat.hindex">H-Index</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Random Recommend -->
+  <div class="recommend-section">
+    <div class="recommend-inner">
+      <a id="recommendCard" class="recommend-card fade-up" href="#" target="_blank">
+        <div class="recommend-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <span data-i18n="recommend.badge">Random Pick</span>
+        </div>
+        <div class="recommend-body">
+          <div class="recommend-title" id="recommendTitle">Loading...</div>
+          <div class="recommend-meta" id="recommendMeta"></div>
+        </div>
+      </a>
+      <button class="recommend-refresh" id="recommendRefresh" data-i18n-title="recommend.refresh" title="Refresh" style="position:absolute;right:2rem;top:50%;transform:translateY(-50%);" onclick="event.stopPropagation();">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section class="section about" id="about">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <div class="section-label" data-i18n="about.label">About Me</div>
+        <h2 class="section-title" data-i18n="about.title">Researcher &amp; Developer</h2>
+        <p class="section-desc" data-i18n="about.desc">
+          Bridging the gap between theoretical research and practical engineering, with a passion for both academic exploration and hands-on coding.
+        </p>
+      </div>
+      <div class="about-grid">
+        <div class="about-text fade-up">
+          <p data-i18n-html="about.p1">
+            I'm <strong>Yunxin Mao (毛韵欣)</strong>, currently pursuing my research at the <em>State Key Laboratory of High Performance Computing (HPCL)</em>, National University of Defense Technology. My primary research focuses on <strong>Causal Inference</strong>, particularly its applications in networked interference, strategic classification, and behavior tree planning.
+          </p>
+          <p data-i18n-html="about.p2">
+            Beyond research, I'm also an active technical blogger with over <strong>300+ original articles</strong> on CSDN, covering topics from Python and TensorFlow to Linux systems and network security. I believe in the power of sharing knowledge and building an open community.
+          </p>
+          <p data-i18n-html="about.p3">
+            My work has been published at top-tier venues including <strong>AAAI, ICRA, ICASSP, IJCAI, ECML-PKDD, and IROS</strong>. I'm always eager to collaborate on exciting projects at the intersection of AI and causal reasoning.
+          </p>
+        </div>
+        <div class="about-info fade-up">
+          <div class="info-card">
+            <div class="info-icon">&#127891;</div>
+            <div class="info-label" data-i18n="about.info.institution.label">Institution</div>
+            <div class="info-value" data-i18n="about.info.institution.value">NUDT</div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">&#128205;</div>
+            <div class="info-label" data-i18n="about.info.location.label">Location</div>
+            <div class="info-value" data-i18n="about.info.location.value">Zhejiang, China</div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">&#128218;</div>
+            <div class="info-label" data-i18n="about.info.pubs.label">Publications</div>
+            <div class="info-value" data-i18n="about.info.pubs.value">17 Papers</div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">&#128187;</div>
+            <div class="info-label" data-i18n="about.info.blog.label">Blog Posts</div>
+            <div class="info-value" data-i18n="about.info.blog.value">306 Articles</div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">&#11088;</div>
+            <div class="info-label" data-i18n="about.info.citations.label">Citations</div>
+            <div class="info-value">70+</div>
+          </div>
+          <div class="info-card">
+            <div class="info-icon">&#128101;</div>
+            <div class="info-label" data-i18n="about.info.followers.label">Followers</div>
+            <div class="info-value" data-i18n="about.info.followers.value">1,032</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research -->
+  <section class="section" id="research">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <div class="section-label" data-i18n="research.label">Research</div>
+        <h2 class="section-title" data-i18n="research.title">Selected Publications</h2>
+        <p class="section-desc" data-i18n="research.desc">
+          Featured papers from top-tier conferences in AI and robotics.
+        </p>
+      </div>
+      <div class="publications-list">
+        <div class="pub-card fade-up">
+          <div>
+            <div class="pub-title">Integrating Intent Understanding and Optimal Behavior Planning for Behavior Tree Generation from Human Instructions</div>
+            <div class="pub-authors">X Chen, Y Cai, <strong>Y Mao</strong>, M Li, W Yang, W Xu, J Wang</div>
+            <div class="pub-venue">arXiv preprint, 2024</div>
+          </div>
+          <div class="pub-cite">
+            <div class="cite-num">34</div>
+            <div class="cite-label" data-i18n="research.cite">Citations</div>
+          </div>
+        </div>
+        <div class="pub-card fade-up">
+          <div>
+            <div class="pub-title">MRBTP: Efficient Multi-Robot Behavior Tree Planning and Collaboration</div>
+            <div class="pub-authors">Y Cai, X Chen, Z Cai, <strong>Y Mao</strong>, M Li, W Yang, J Wang</div>
+            <div class="pub-venue">AAAI Conference on Artificial Intelligence, 2025</div>
+          </div>
+          <div class="pub-cite">
+            <div class="cite-num">10</div>
+            <div class="cite-label" data-i18n="research.cite">Citations</div>
+          </div>
+        </div>
+        <div class="pub-card fade-up">
+          <div>
+            <div class="pub-title">Efficient Behavior Tree Planning with Commonsense Pruning and Heuristic</div>
+            <div class="pub-authors">X Chen, Y Cai, <strong>Y Mao</strong>, M Li, Z Yang, W Yang, W Xu, J Wang</div>
+            <div class="pub-venue">arXiv preprint, 2024</div>
+          </div>
+          <div class="pub-cite">
+            <div class="cite-num">10</div>
+            <div class="cite-label" data-i18n="research.cite">Citations</div>
+          </div>
+        </div>
+        <div class="pub-card fade-up">
+          <div>
+            <div class="pub-title">Task2Morph: Differentiable Task-Inspired Framework for Contact-Aware Robot Design</div>
+            <div class="pub-authors">Y Cai, S Yang, M Li, X Chen, <strong>Y Mao</strong>, X Yi, W Yang</div>
+            <div class="pub-venue">IEEE/RSJ IROS, 2023</div>
+          </div>
+          <div class="pub-cite">
+            <div class="cite-num">7</div>
+            <div class="cite-label" data-i18n="research.cite">Citations</div>
+          </div>
+        </div>
+        <div class="pub-card fade-up">
+          <div>
+            <div class="pub-title">HBTP: Heuristic Behavior Tree Planning with Large Language Model Reasoning</div>
+            <div class="pub-authors">Y Cai, X Chen, <strong>Y Mao</strong>, M Li, S Yang, W Yang, J Wang</div>
+            <div class="pub-venue">IEEE ICRA, 2025</div>
+          </div>
+          <div class="pub-cite">
+            <div class="cite-num">5</div>
+            <div class="cite-label" data-i18n="research.cite">Citations</div>
+          </div>
+        </div>
+        <div class="pub-card fade-up">
+          <div>
+            <div class="pub-title">Causal Effect Estimation under Network Interference with State Space Models</div>
+            <div class="pub-authors"><strong>Y Mao</strong>, Y Cai, Z Li, H Wang, M Li, W Yang, J Wang</div>
+            <div class="pub-venue">IEEE ICASSP, 2026</div>
+          </div>
+          <div class="pub-cite">
+            <div class="cite-num">&mdash;</div>
+            <div class="cite-label" data-i18n="research.new">New</div>
+          </div>
+        </div>
+      </div>
+      <div class="pub-more fade-up">
+        <a href="https://scholar.google.com.hk/citations?user=sppsL4QAAAAJ" target="_blank" class="btn btn-secondary">
+          <span data-i18n="research.btn">View All Publications on Google Scholar &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Expertise -->
+  <section class="section about" id="expertise">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <div class="section-label" data-i18n="expertise.label">Expertise</div>
+        <h2 class="section-title" data-i18n="expertise.title">Skills &amp; Interests</h2>
+        <p class="section-desc" data-i18n="expertise.desc">
+          A blend of research and engineering expertise across multiple domains.
+        </p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card fade-up">
+          <div class="skill-icon">&#129504;</div>
+          <div class="skill-name" data-i18n="expertise.causal.name">Causal Inference</div>
+          <div class="skill-desc" data-i18n="expertise.causal.desc">Networked interference, treatment effect estimation, and causal reasoning under complex settings.</div>
+        </div>
+        <div class="skill-card fade-up">
+          <div class="skill-icon">&#129302;</div>
+          <div class="skill-name" data-i18n="expertise.ai.name">AI &amp; Machine Learning</div>
+          <div class="skill-desc" data-i18n="expertise.ai.desc">Deep learning, strategic classification, LLM reasoning, and applied AI systems.</div>
+        </div>
+        <div class="skill-card fade-up">
+          <div class="skill-icon">&#128736;</div>
+          <div class="skill-name" data-i18n="expertise.robotics.name">Robotics</div>
+          <div class="skill-desc" data-i18n="expertise.robotics.desc">Behavior tree planning, multi-robot collaboration, and robot manipulation.</div>
+        </div>
+        <div class="skill-card fade-up">
+          <div class="skill-icon">&#128013;</div>
+          <div class="skill-name">Python</div>
+          <div class="skill-desc" data-i18n="expertise.python.desc">Scientific computing, data analysis, and end-to-end ML pipelines with PyTorch and TensorFlow.</div>
+        </div>
+        <div class="skill-card fade-up">
+          <div class="skill-icon">&#128257;</div>
+          <div class="skill-name" data-i18n="expertise.transfer.name">Transfer Learning</div>
+          <div class="skill-desc" data-i18n="expertise.transfer.desc">Domain adaptation, model fine-tuning, and cross-task knowledge transfer techniques.</div>
+        </div>
+        <div class="skill-card fade-up">
+          <div class="skill-icon">&#128272;</div>
+          <div class="skill-name" data-i18n="expertise.security.name">System &amp; Security</div>
+          <div class="skill-desc" data-i18n="expertise.security.desc">Linux/Ubuntu administration, ELK stack, Docker, and network security fundamentals.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog -->
+  <section class="section" id="blog">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <div class="section-label" data-i18n="blog.label">Blog</div>
+        <h2 class="section-title" data-i18n="blog.title">Technical Writing</h2>
+        <p class="section-desc" data-i18n="blog.desc">
+          Sharing insights from 300+ articles with 1.5M+ total views on CSDN.
+        </p>
+      </div>
+      <div class="blog-grid">
+        <a href="https://blog.csdn.net/Netceor" target="_blank" class="blog-card fade-up">
+          <div class="blog-cover">&#128013;</div>
+          <div class="blog-body">
+            <div class="blog-category">Python &amp; AI</div>
+            <div class="blog-title" data-i18n="blog.card1.title">Python, AI & Machine Learning</div>
+            <div class="blog-excerpt" data-i18n="blog.card1.desc">In-depth tutorials on Python programming, artificial intelligence fundamentals, and practical ML implementations.</div>
+          </div>
+        </a>
+        <a href="https://blog.csdn.net/Netceor" target="_blank" class="blog-card fade-up">
+          <div class="blog-cover">&#128421;</div>
+          <div class="blog-body">
+            <div class="blog-category">DevOps</div>
+            <div class="blog-title" data-i18n="blog.card2.title">ELK, Docker & Linux</div>
+            <div class="blog-excerpt" data-i18n="blog.card2.desc">Hands-on guides for setting up ELK stack, Docker containerization, and Linux system administration.</div>
+          </div>
+        </a>
+        <a href="https://blog.csdn.net/Netceor" target="_blank" class="blog-card fade-up">
+          <div class="blog-cover">&#128161;</div>
+          <div class="blog-body">
+            <div class="blog-category" data-i18n="blog.card3.cat">Transfer Learning</div>
+            <div class="blog-title" data-i18n="blog.card3.title">Transfer Learning & Knowledge Graphs</div>
+            <div class="blog-excerpt" data-i18n="blog.card3.desc">Exploring advanced topics in transfer learning and structured knowledge representation.</div>
+          </div>
+        </a>
+      </div>
+      <div class="pub-more fade-up" style="margin-top: 2rem;">
+        <a href="https://blog.csdn.net/Netceor" target="_blank" class="btn btn-primary">
+          <span data-i18n="blog.btn">Visit My CSDN Blog &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section about" id="contact">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <div class="section-label" data-i18n="contact.label">Contact</div>
+        <h2 class="section-title" data-i18n="contact.title">Get in Touch</h2>
+        <p class="section-desc" data-i18n="contact.desc">
+          Feel free to reach out for collaboration, discussion, or just a friendly chat.
+        </p>
+      </div>
+      <div class="contact-email fade-up">
+        <span data-i18n="contact.email.prefix">Email:</span> <a href="mailto:yunxin.mao@foxmail.com">yunxin.mao@foxmail.com</a>
+      </div>
+      <div class="contact-grid fade-up">
+        <div class="qr-card">
+          <img src="qr-google-scholar.png" alt="Google Scholar QR Code" class="qr-img" />
+          <div class="qr-label" data-i18n="contact.qr.scholar">Google Scholar</div>
+        </div>
+        <div class="qr-card">
+          <img src="qr-csdn.png" alt="CSDN Blog QR Code" class="qr-img" />
+          <div class="qr-label" data-i18n="contact.qr.csdn">CSDN Blog</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guestbook / Discussion -->
+  <section class="section" id="guestbook">
+    <div class="section-inner">
+      <div class="section-header fade-up">
+        <div class="section-label" data-i18n="guestbook.label">Guestbook</div>
+        <h2 class="section-title" data-i18n="guestbook.title">Visitor Messages</h2>
+        <p class="section-desc" data-i18n="guestbook.desc">
+          Leave a message, share your thoughts, or just say hello.
+        </p>
+      </div>
+      <div class="guestbook-list fade-up" id="guestbookList">
+        <div class="guestbook-empty" id="guestbookEmpty" data-i18n="guestbook.empty">No messages yet. Be the first to leave one!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interaction Bar (floating) -->
+  <div class="interaction-bar" id="interactionBar">
+    <button class="interact-btn" id="likeBtn" data-i18n-title="interact.like" title="Like">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span class="interact-count" id="likeCount">0</span>
+    </button>
+    <button class="interact-btn" id="thumbBtn" data-i18n-title="interact.thumb" title="Thumbs Up">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+      <span class="interact-count" id="thumbCount">0</span>
+    </button>
+    <button class="interact-btn" id="chatBtn" data-i18n-title="interact.chat" title="Leave a Message">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span class="interact-count" id="chatCount">0</span>
+    </button>
+  </div>
+
+  <!-- Feedback Modal -->
+  <div class="modal-overlay" id="feedbackModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" data-i18n="modal.title">Leave a Message</div>
+        <button class="modal-close" id="modalClose">&times;</button>
+      </div>
+      <input class="modal-input" id="msgAuthor" type="text" data-i18n-placeholder="modal.name.placeholder" placeholder="Your name (optional)" maxlength="30" />
+      <textarea class="modal-textarea" id="msgContent" data-i18n-placeholder="modal.content.placeholder" placeholder="Write your message here..." maxlength="500"></textarea>
+      <button class="btn btn-primary modal-submit" id="msgSubmit" data-i18n="modal.submit">Post Message</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">Yunxin<span>.</span>Mao</div>
+        <p class="footer-desc" data-i18n="footer.desc">
+          Researcher at NUDT, passionate about causal inference, AI, and open-source. Building bridges between theory and practice.
+        </p>
+      </div>
+      <div>
+        <h4 data-i18n="footer.links">Links</h4>
+        <ul class="footer-links">
+          <li><a href="#about">&#10148; <span data-i18n="nav.about">About</span></a></li>
+          <li><a href="#research">&#10148; <span data-i18n="nav.research">Research</span></a></li>
+          <li><a href="#expertise">&#10148; <span data-i18n="nav.expertise">Expertise</span></a></li>
+          <li><a href="#blog">&#10148; <span data-i18n="nav.blog">Blog</span></a></li>
+          <li><a href="#contact">&#10148; <span data-i18n="nav.contact">Contact</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.external">External</h4>
+        <ul class="footer-links">
+          <li><a href="https://scholar.google.com.hk/citations?user=sppsL4QAAAAJ" target="_blank">&#127891; <span data-i18n="footer.scholar">Google Scholar</span></a></li>
+          <li><a href="https://blog.csdn.net/Netceor" target="_blank">&#128214; <span data-i18n="footer.csdn">CSDN Blog</span></a></li>
+          <li><a href="https://xhslink.com/m/7ixU5xfmwTz" target="_blank">&#128248; <span data-i18n="footer.xhs">Xiaohongshu</span></a></li>
+          <li><a href="https://b23.tv/g2O58JK" target="_blank">&#127916; Bilibili</a></li>
+          <li><a href="https://www.taptap.cn/user/9174388?share_id=e3c8e891848f&amp;utm_medium=share&amp;utm_source=copylink" target="_blank">&#127918; TapTap</a></li>
+          <li><a href="mailto:yunxin.mao@foxmail.com">&#9993; <span data-i18n="footer.email">Email</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span data-i18n="footer.copyright">&copy; 2024&ndash;2026 Yunxin Mao. All rights reserved.</span>
+      <div class="social-links">
+        <a href="https://scholar.google.com.hk/citations?user=sppsL4QAAAAJ" target="_blank" class="social-link" title="Google Scholar">&#127891;</a>
+        <a href="https://blog.csdn.net/Netceor" target="_blank" class="social-link" title="CSDN">&#128214;</a>
+        <a href="https://xhslink.com/m/7ixU5xfmwTz" target="_blank" class="social-link" title="Xiaohongshu">&#128248;</a>
+        <a href="https://b23.tv/g2O58JK" target="_blank" class="social-link" title="Bilibili">&#127916;</a>
+        <a href="https://www.taptap.cn/user/9174388?share_id=e3c8e891848f&amp;utm_medium=share&amp;utm_source=copylink" target="_blank" class="social-link" title="TapTap">&#127918;</a>
+        <a href="mailto:yunxin.mao@foxmail.com" class="social-link" title="Email">&#9993;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to top -->
+  <button class="scroll-top" id="scrollTop" data-i18n-title="scroll.top" title="Back to top">&#8593;</button>
+
+  <script>
+    // === Blog articles for random recommend ===
+    const blogArticles = [
+      { title: 'Docker & YAML 容器化部署不再玄学', category: 'DevOps', url: 'https://blog.csdn.net/Netceor' },
+      { title: 'TensorFlow 入门：从零搭建神经网络', category: 'AI & ML', url: 'https://blog.csdn.net/Netceor' },
+      { title: 'Python 数据分析实战：Pandas 高阶技巧', category: 'Python', url: 'https://blog.csdn.net/Netceor' },
+      { title: '知识图谱构建：从实体抽取到关系推理', category: 'Knowledge Graph', url: 'https://blog.csdn.net/Netceor' },
+      { title: 'ELK Stack 日志分析平台搭建指南', category: 'DevOps', url: 'https://blog.csdn.net/Netceor' },
+      { title: '迁移学习实战：预训练模型微调全流程', category: 'Transfer Learning', url: 'https://blog.csdn.net/Netceor' },
+      { title: 'Linux 服务器安全加固 20 条最佳实践', category: 'System & Security', url: 'https://blog.csdn.net/Netceor' },
+      { title: '因果推断入门：从 RCT 到观察性数据', category: 'Causal Inference', url: 'https://blog.csdn.net/Netceor' },
+      { title: 'PyTorch Lightning 快速原型开发指南', category: 'AI & ML', url: 'https://blog.csdn.net/Netceor' },
+      { title: 'C++ 刷题笔记：LeetCode 动态规划专题', category: 'Algorithm', url: 'https://blog.csdn.net/Netceor' },
+      { title: 'Ubuntu 22.04 开发环境一键配置脚本', category: 'Linux', url: 'https://blog.csdn.net/Netceor' },
+      { title: '机器学习特征工程：从理论到实践', category: 'AI & ML', url: 'https://blog.csdn.net/Netceor' },
+      { title: '网络安全技术：SQL 注入原理与防御', category: 'Security', url: 'https://blog.csdn.net/Netceor' },
+      { title: 'Scikit-learn 分类器全面对比实验', category: 'Python', url: 'https://blog.csdn.net/Netceor' },
+      { title: '行为树规划：面向服务机器人的智能决策', category: 'Robotics', url: 'https://blog.csdn.net/Netceor' },
+    ];
+
+    let lastIndex = -1;
+    function showRandomArticle() {
+      let idx;
+      do { idx = Math.floor(Math.random() * blogArticles.length); } while (idx === lastIndex && blogArticles.length > 1);
+      lastIndex = idx;
+      const a = blogArticles[idx];
+      document.getElementById('recommendTitle').textContent = a.title;
+      document.getElementById('recommendMeta').textContent = a.category + '  \u00b7  From CSDN Blog';
+      document.getElementById('recommendCard').href = a.url;
+    }
+    showRandomArticle();
+
+    document.getElementById('recommendRefresh').addEventListener('click', function(e) {
+      e.preventDefault();
+      this.classList.add('spinning');
+      setTimeout(() => this.classList.remove('spinning'), 500);
+      showRandomArticle();
+    });
+
+    // === Theme Toggle ===
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    let isDark = false;
+
+    themeToggle.addEventListener('click', () => {
+      isDark = !isDark;
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : '');
+      themeIcon.innerHTML = isDark ? '&#9788;' : '&#9790;';
+    });
+
+    // === Nav scroll effect ===
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // === Mobile menu ===
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navLinks = document.getElementById('navLinks');
+    mobileToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // === Scroll to top ===
+    const scrollTopBtn = document.getElementById('scrollTop');
+    window.addEventListener('scroll', () => {
+      scrollTopBtn.classList.toggle('visible', window.scrollY > 500);
+    });
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // === Scroll animations ===
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // === Smooth link scrolling ===
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          const offset = 80;
+          const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // === Interaction Buttons (Like / Thumbs Up / Chat) ===
+    let likeCount = 0, thumbCount = 0;
+    const likeBtn = document.getElementById('likeBtn');
+    const thumbBtn = document.getElementById('thumbBtn');
+    const chatBtn = document.getElementById('chatBtn');
+    const likeCountEl = document.getElementById('likeCount');
+    const thumbCountEl = document.getElementById('thumbCount');
+    const chatCountEl = document.getElementById('chatCount');
+
+    likeBtn.addEventListener('click', () => {
+      likeBtn.classList.toggle('active');
+      if (likeBtn.classList.contains('active')) {
+        likeCount++;
+        likeBtn.querySelector('svg').setAttribute('fill', 'currentColor');
+      } else {
+        likeCount = Math.max(0, likeCount - 1);
+        likeBtn.querySelector('svg').setAttribute('fill', 'none');
+      }
+      likeCountEl.textContent = likeCount;
+    });
+
+    thumbBtn.addEventListener('click', () => {
+      thumbBtn.classList.toggle('active');
+      if (thumbBtn.classList.contains('active')) {
+        thumbCount++;
+        thumbBtn.querySelector('svg').setAttribute('fill', 'currentColor');
+      } else {
+        thumbCount = Math.max(0, thumbCount - 1);
+        thumbBtn.querySelector('svg').setAttribute('fill', 'none');
+      }
+      thumbCountEl.textContent = thumbCount;
+    });
+
+    // === Feedback Modal ===
+    const modal = document.getElementById('feedbackModal');
+    const modalClose = document.getElementById('modalClose');
+    const msgAuthor = document.getElementById('msgAuthor');
+    const msgContent = document.getElementById('msgContent');
+    const msgSubmit = document.getElementById('msgSubmit');
+    const guestbookList = document.getElementById('guestbookList');
+    const guestbookEmpty = document.getElementById('guestbookEmpty');
+
+    let messages = [];
+
+    chatBtn.addEventListener('click', () => {
+      modal.classList.add('open');
+      msgContent.focus();
+    });
+
+    modalClose.addEventListener('click', () => {
+      modal.classList.remove('open');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+
+    function renderMessages() {
+      chatCountEl.textContent = messages.length;
+      if (messages.length === 0) {
+        const emptyText = (typeof currentLang !== 'undefined' && translations[currentLang]) ? translations[currentLang]['guestbook.empty'] : 'No messages yet. Be the first to leave one!';
+        guestbookList.innerHTML = '<div class="guestbook-empty">' + emptyText + '</div>';
+        return;
+      }
+      guestbookList.innerHTML = messages.map(m => `
+        <div class="guestbook-card">
+          <div class="guestbook-author">${escapeHTML(m.author)}</div>
+          <div class="guestbook-text">${escapeHTML(m.text)}</div>
+          <div class="guestbook-time">${m.time}</div>
+        </div>
+      `).reverse().join('');
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    msgSubmit.addEventListener('click', () => {
+      const text = msgContent.value.trim();
+      if (!text) {
+        msgContent.style.borderColor = '#e74c3c';
+        setTimeout(() => msgContent.style.borderColor = '', 1500);
+        return;
+      }
+      const author = msgAuthor.value.trim() || 'Anonymous';
+      const now = new Date();
+      const time = now.getFullYear() + '/' + String(now.getMonth()+1).padStart(2,'0') + '/' + String(now.getDate()).padStart(2,'0') + ' ' + String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+
+      messages.push({ author, text, time });
+      msgAuthor.value = '';
+      msgContent.value = '';
+      modal.classList.remove('open');
+      renderMessages();
+
+      // Scroll to guestbook
+      const gb = document.getElementById('guestbook');
+      if (gb) {
+        const top = gb.getBoundingClientRect().top + window.pageYOffset - 80;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+
+    // Enter key submits
+    msgContent.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        msgSubmit.click();
+      }
+    });
+
+    // === i18n: Chinese / English Language Switch ===
+    const translations = {
+      en: {
+        // Nav
+        'nav.about': 'About',
+        'nav.research': 'Research',
+        'nav.expertise': 'Expertise',
+        'nav.blog': 'Blog',
+        'nav.contact': 'Contact',
+        // Hero
+        'hero.greeting': "Hello, I'm",
+        'hero.subtitle': 'Ph.D. student at National University of Defense Technology, exploring the frontiers of <strong>Causal Inference</strong>, AI and Machine Learning. Passionate about turning ideas into code and research into impact.',
+        'hero.tag.causal': 'Causal Inference',
+        'hero.tag.ml': 'Machine Learning',
+        'hero.tag.robotics': 'Robotics',
+        'hero.btn.scholar': 'Google Scholar',
+        'hero.btn.csdn': 'CSDN Blog',
+        'hero.card.title': 'NUDT \u00b7 HPCL \u00b7 Causal Inference',
+        'hero.stat.citations': 'Citations',
+        'hero.stat.papers': 'Papers',
+        'hero.stat.hindex': 'H-Index',
+        // Recommend
+        'recommend.badge': 'Random Pick',
+        'recommend.meta.suffix': 'From CSDN Blog',
+        // About
+        'about.label': 'About Me',
+        'about.title': 'Researcher & Developer',
+        'about.desc': 'Bridging the gap between theoretical research and practical engineering, with a passion for both academic exploration and hands-on coding.',
+        'about.p1': 'I\'m <strong>Yunxin Mao (\u6bdb\u97f5\u6b23)</strong>, currently pursuing my research at the <em>State Key Laboratory of High Performance Computing (HPCL)</em>, National University of Defense Technology. My primary research focuses on <strong>Causal Inference</strong>, particularly its applications in networked interference, strategic classification, and behavior tree planning.',
+        'about.p2': 'Beyond research, I\'m also an active technical blogger with over <strong>300+ original articles</strong> on CSDN, covering topics from Python and TensorFlow to Linux systems and network security. I believe in the power of sharing knowledge and building an open community.',
+        'about.p3': 'My work has been published at top-tier venues including <strong>AAAI, ICRA, ICASSP, IJCAI, ECML-PKDD, and IROS</strong>. I\'m always eager to collaborate on exciting projects at the intersection of AI and causal reasoning.',
+        'about.info.institution.label': 'Institution',
+        'about.info.institution.value': 'NUDT',
+        'about.info.location.label': 'Location',
+        'about.info.location.value': 'Zhejiang, China',
+        'about.info.pubs.label': 'Publications',
+        'about.info.pubs.value': '17 Papers',
+        'about.info.blog.label': 'Blog Posts',
+        'about.info.blog.value': '306 Articles',
+        'about.info.citations.label': 'Citations',
+        'about.info.followers.label': 'Followers',
+        'about.info.followers.value': '1,032',
+        // Research
+        'research.label': 'Research',
+        'research.title': 'Selected Publications',
+        'research.desc': 'Featured papers from top-tier conferences in AI and robotics.',
+        'research.cite': 'Citations',
+        'research.new': 'New',
+        'research.btn': 'View All Publications on Google Scholar \u2192',
+        // Expertise
+        'expertise.label': 'Expertise',
+        'expertise.title': 'Skills & Interests',
+        'expertise.desc': 'A blend of research and engineering expertise across multiple domains.',
+        'expertise.causal.name': 'Causal Inference',
+        'expertise.causal.desc': 'Networked interference, treatment effect estimation, and causal reasoning under complex settings.',
+        'expertise.ai.name': 'AI & Machine Learning',
+        'expertise.ai.desc': 'Deep learning, strategic classification, LLM reasoning, and applied AI systems.',
+        'expertise.robotics.name': 'Robotics',
+        'expertise.robotics.desc': 'Behavior tree planning, multi-robot collaboration, and robot manipulation.',
+        'expertise.python.desc': 'Scientific computing, data analysis, and end-to-end ML pipelines with PyTorch and TensorFlow.',
+        'expertise.transfer.name': 'Transfer Learning',
+        'expertise.transfer.desc': 'Domain adaptation, model fine-tuning, and cross-task knowledge transfer techniques.',
+        'expertise.security.name': 'System & Security',
+        'expertise.security.desc': 'Linux/Ubuntu administration, ELK stack, Docker, and network security fundamentals.',
+        // Blog
+        'blog.label': 'Blog',
+        'blog.title': 'Technical Writing',
+        'blog.desc': 'Sharing insights from 300+ articles with 1.5M+ total views on CSDN.',
+        'blog.card1.title': 'Python, AI & Machine Learning',
+        'blog.card1.desc': 'In-depth tutorials on Python programming, artificial intelligence fundamentals, and practical ML implementations.',
+        'blog.card2.title': 'ELK, Docker & Linux',
+        'blog.card2.desc': 'Hands-on guides for setting up ELK stack, Docker containerization, and Linux system administration.',
+        'blog.card3.cat': 'Transfer Learning',
+        'blog.card3.title': 'Transfer Learning & Knowledge Graphs',
+        'blog.card3.desc': 'Exploring advanced topics in transfer learning and structured knowledge representation.',
+        'blog.btn': 'Visit My CSDN Blog \u2192',
+        // Contact
+        'contact.label': 'Contact',
+        'contact.title': 'Get in Touch',
+        'contact.desc': 'Feel free to reach out for collaboration, discussion, or just a friendly chat.',
+        'contact.email.prefix': 'Email:',
+        'contact.qr.scholar': 'Google Scholar',
+        'contact.qr.csdn': 'CSDN Blog',
+        // Guestbook
+        'guestbook.label': 'Guestbook',
+        'guestbook.title': 'Visitor Messages',
+        'guestbook.desc': 'Leave a message, share your thoughts, or just say hello.',
+        'guestbook.empty': 'No messages yet. Be the first to leave one!',
+        // Modal
+        'modal.title': 'Leave a Message',
+        'modal.name.placeholder': 'Your name (optional)',
+        'modal.content.placeholder': 'Write your message here...',
+        'modal.submit': 'Post Message',
+        // Interact buttons
+        'interact.like': 'Like',
+        'interact.thumb': 'Thumbs Up',
+        'interact.chat': 'Leave a Message',
+        // Footer
+        'footer.desc': 'Researcher at NUDT, passionate about causal inference, AI, and open-source. Building bridges between theory and practice.',
+        'footer.links': 'Links',
+        'footer.external': 'External',
+        'footer.scholar': 'Google Scholar',
+        'footer.csdn': 'CSDN Blog',
+        'footer.xhs': 'Xiaohongshu',
+        'footer.email': 'Email',
+        'footer.copyright': '\u00a9 2024\u20132026 Yunxin Mao. All rights reserved.',
+        // Misc tooltips
+        'lang.toggle': 'Switch Language',
+        'recommend.refresh': 'Refresh',
+        'scroll.top': 'Back to top',
+      },
+      zh: {
+        // Nav
+        'nav.about': '\u5173\u4e8e',
+        'nav.research': '\u7814\u7a76',
+        'nav.expertise': '\u4e13\u957f',
+        'nav.blog': '\u535a\u5ba2',
+        'nav.contact': '\u8054\u7cfb',
+        // Hero
+        'hero.greeting': '\u4f60\u597d\uff0c\u6211\u662f',
+        'hero.subtitle': '\u56fd\u9632\u79d1\u6280\u5927\u5b66\u535a\u58eb\u7814\u7a76\u751f\uff0c\u63a2\u7d22<strong>\u56e0\u679c\u63a8\u65ad</strong>\u3001\u4eba\u5de5\u667a\u80fd\u4e0e\u673a\u5668\u5b66\u4e60\u7684\u524d\u6cbf\u9886\u57df\u3002\u70ed\u8877\u4e8e\u5c06\u7814\u7a76\u601d\u60f3\u8f6c\u5316\u4e3a\u4ee3\u7801\u5b9e\u73b0\uff0c\u8ba9\u7814\u7a76\u4ea7\u751f\u5b9e\u9645\u5f71\u54cd\u3002',
+        'hero.tag.causal': '\u56e0\u679c\u63a8\u65ad',
+        'hero.tag.ml': '\u673a\u5668\u5b66\u4e60',
+        'hero.tag.robotics': '\u673a\u5668\u4eba\u5b66',
+        'hero.btn.scholar': '\u8c37\u6b4c\u5b66\u672f',
+        'hero.btn.csdn': 'CSDN \u535a\u5ba2',
+        'hero.card.title': '\u56fd\u9632\u79d1\u5927 \u00b7 HPCL \u00b7 \u56e0\u679c\u63a8\u65ad',
+        'hero.stat.citations': '\u5f15\u7528',
+        'hero.stat.papers': '\u8bba\u6587',
+        'hero.stat.hindex': 'H\u6307\u6570',
+        // Recommend
+        'recommend.badge': '\u968f\u673a\u63a8\u8350',
+        'recommend.meta.suffix': '\u6765\u81ea CSDN \u535a\u5ba2',
+        // About
+        'about.label': '\u5173\u4e8e\u6211',
+        'about.title': '\u7814\u7a76\u8005 & \u5f00\u53d1\u8005',
+        'about.desc': '\u67b6\u8d77\u7406\u8bba\u7814\u7a76\u4e0e\u5b9e\u9645\u5de5\u7a0b\u4e4b\u95f4\u7684\u6865\u6881\uff0c\u70ed\u7231\u5b66\u672f\u63a2\u7d22\u4e0e\u52a8\u624b\u7f16\u7801\u3002',
+        'about.p1': '\u6211\u662f<strong>\u6bdb\u97f5\u6b23 (Yunxin Mao)</strong>\uff0c\u76ee\u524d\u5728<em>\u56fd\u9632\u79d1\u6280\u5927\u5b66\u9ad8\u6027\u80fd\u8ba1\u7b97\u56fd\u5bb6\u91cd\u70b9\u5b9e\u9a8c\u5ba4 (HPCL)</em> \u4ece\u4e8b\u7814\u7a76\u5de5\u4f5c\u3002\u6211\u7684\u4e3b\u8981\u7814\u7a76\u65b9\u5411\u662f<strong>\u56e0\u679c\u63a8\u65ad</strong>\uff0c\u7279\u522b\u662f\u5176\u5728\u7f51\u7edc\u5e72\u6270\u3001\u7b56\u7565\u5206\u7c7b\u548c\u884c\u4e3a\u6811\u89c4\u5212\u4e2d\u7684\u5e94\u7528\u3002',
+        'about.p2': '\u9664\u4e86\u7814\u7a76\uff0c\u6211\u8fd8\u662f\u4e00\u4f4d\u6d3b\u8dc3\u7684\u6280\u672f\u535a\u4e3b\uff0c\u5728 CSDN \u4e0a\u53d1\u8868\u4e86<strong>300+ \u7bc7\u539f\u521b\u6587\u7ae0</strong>\uff0c\u6db5\u76d6 Python\u3001TensorFlow\u3001Linux \u7cfb\u7edf\u548c\u7f51\u7edc\u5b89\u5168\u7b49\u4e3b\u9898\u3002\u6211\u76f8\u4fe1\u77e5\u8bc6\u5206\u4eab\u7684\u529b\u91cf\uff0c\u81f4\u529b\u4e8e\u6784\u5efa\u5f00\u653e\u7684\u6280\u672f\u793e\u533a\u3002',
+        'about.p3': '\u6211\u7684\u7814\u7a76\u6210\u679c\u5df2\u53d1\u8868\u5728\u591a\u4e2a\u9876\u7ea7\u4f1a\u8bae\u4e0a\uff0c\u5305\u62ec <strong>AAAI\u3001ICRA\u3001ICASSP\u3001IJCAI\u3001ECML-PKDD \u548c IROS</strong>\u3002\u6211\u59cb\u7ec8\u70ed\u8877\u4e8e\u5728 AI \u4e0e\u56e0\u679c\u63a8\u7406\u7684\u4ea4\u53c9\u9886\u57df\u5f00\u5c55\u5408\u4f5c\u9879\u76ee\u3002',
+        'about.info.institution.label': '\u9662\u6821',
+        'about.info.institution.value': '\u56fd\u9632\u79d1\u6280\u5927\u5b66',
+        'about.info.location.label': '\u6240\u5728\u5730',
+        'about.info.location.value': '\u6d59\u6c5f\uff0c\u4e2d\u56fd',
+        'about.info.pubs.label': '\u53d1\u8868\u8bba\u6587',
+        'about.info.pubs.value': '17 \u7bc7',
+        'about.info.blog.label': '\u535a\u5ba2\u6587\u7ae0',
+        'about.info.blog.value': '306 \u7bc7',
+        'about.info.citations.label': '\u5f15\u7528\u6b21\u6570',
+        'about.info.followers.label': '\u5173\u6ce8\u8005',
+        'about.info.followers.value': '1,032',
+        // Research
+        'research.label': '\u7814\u7a76',
+        'research.title': '\u4ee3\u8868\u6027\u8bba\u6587',
+        'research.desc': '\u53d1\u8868\u5728 AI \u548c\u673a\u5668\u4eba\u5b66\u9876\u7ea7\u4f1a\u8bae\u4e0a\u7684\u8bba\u6587\u7cbe\u9009\u3002',
+        'research.cite': '\u5f15\u7528',
+        'research.new': '\u65b0',
+        'research.btn': '\u5728 Google Scholar \u67e5\u770b\u5168\u90e8\u8bba\u6587 \u2192',
+        // Expertise
+        'expertise.label': '\u4e13\u957f',
+        'expertise.title': '\u6280\u80fd & \u5174\u8da3',
+        'expertise.desc': '\u8de8\u9886\u57df\u7684\u7814\u7a76\u4e0e\u5de5\u7a0b\u80fd\u529b\u3002',
+        'expertise.causal.name': '\u56e0\u679c\u63a8\u65ad',
+        'expertise.causal.desc': '\u7f51\u7edc\u5e72\u6270\u3001\u5904\u7406\u6548\u679c\u4f30\u8ba1\u4ee5\u53ca\u590d\u6742\u573a\u666f\u4e0b\u7684\u56e0\u679c\u63a8\u7406\u3002',
+        'expertise.ai.name': 'AI & \u673a\u5668\u5b66\u4e60',
+        'expertise.ai.desc': '\u6df1\u5ea6\u5b66\u4e60\u3001\u7b56\u7565\u5206\u7c7b\u3001LLM \u63a8\u7406\u548c\u5e94\u7528 AI \u7cfb\u7edf\u3002',
+        'expertise.robotics.name': '\u673a\u5668\u4eba\u5b66',
+        'expertise.robotics.desc': '\u884c\u4e3a\u6811\u89c4\u5212\u3001\u591a\u673a\u5668\u4eba\u534f\u4f5c\u4e0e\u673a\u5668\u4eba\u64cd\u4f5c\u3002',
+        'expertise.python.desc': '\u79d1\u5b66\u8ba1\u7b97\u3001\u6570\u636e\u5206\u6790\u4ee5\u53ca\u57fa\u4e8e PyTorch \u548c TensorFlow \u7684\u7aef\u5230\u7aef ML \u6d41\u6c34\u7ebf\u3002',
+        'expertise.transfer.name': '\u8fc1\u79fb\u5b66\u4e60',
+        'expertise.transfer.desc': '\u9886\u57df\u81ea\u9002\u5e94\u3001\u6a21\u578b\u5fae\u8c03\u4e0e\u8de8\u4efb\u52a1\u77e5\u8bc6\u8fc1\u79fb\u6280\u672f\u3002',
+        'expertise.security.name': '\u7cfb\u7edf & \u5b89\u5168',
+        'expertise.security.desc': 'Linux/Ubuntu \u7ba1\u7406\u3001ELK Stack\u3001Docker \u548c\u7f51\u7edc\u5b89\u5168\u57fa\u7840\u3002',
+        // Blog
+        'blog.label': '\u535a\u5ba2',
+        'blog.title': '\u6280\u672f\u5199\u4f5c',
+        'blog.desc': '\u5728 CSDN \u53d1\u8868 300+ \u7bc7\u6587\u7ae0\uff0c\u603b\u6d4f\u89c8\u91cf\u8d85 150 \u4e07\u3002',
+        'blog.card1.title': 'Python\u3001AI \u4e0e\u673a\u5668\u5b66\u4e60',
+        'blog.card1.desc': '\u6df1\u5165\u7684 Python \u7f16\u7a0b\u3001\u4eba\u5de5\u667a\u80fd\u57fa\u7840\u548c\u5b9e\u7528\u673a\u5668\u5b66\u4e60\u5b9e\u73b0\u6559\u7a0b\u3002',
+        'blog.card2.title': 'ELK\u3001Docker \u4e0e Linux',
+        'blog.card2.desc': 'ELK Stack \u642d\u5efa\u3001Docker \u5bb9\u5668\u5316\u548c Linux \u7cfb\u7edf\u7ba1\u7406\u7684\u5b9e\u6218\u6307\u5357\u3002',
+        'blog.card3.cat': '\u8fc1\u79fb\u5b66\u4e60',
+        'blog.card3.title': '\u8fc1\u79fb\u5b66\u4e60\u4e0e\u77e5\u8bc6\u56fe\u8c31',
+        'blog.card3.desc': '\u63a2\u7d22\u8fc1\u79fb\u5b66\u4e60\u548c\u7ed3\u6784\u5316\u77e5\u8bc6\u8868\u793a\u7684\u524d\u6cbf\u8bdd\u9898\u3002',
+        'blog.btn': '\u8bbf\u95ee\u6211\u7684 CSDN \u535a\u5ba2 \u2192',
+        // Contact
+        'contact.label': '\u8054\u7cfb\u65b9\u5f0f',
+        'contact.title': '\u8054\u7cfb\u6211',
+        'contact.desc': '\u6b22\u8fce\u5408\u4f5c\u3001\u4ea4\u6d41\u6216\u968f\u4fbf\u804a\u804a\u3002',
+        'contact.email.prefix': '\u90ae\u7bb1\uff1a',
+        'contact.qr.scholar': '\u8c37\u6b4c\u5b66\u672f',
+        'contact.qr.csdn': 'CSDN \u535a\u5ba2',
+        // Guestbook
+        'guestbook.label': '\u7559\u8a00\u677f',
+        'guestbook.title': '\u8bbf\u5ba2\u7559\u8a00',
+        'guestbook.desc': '\u7559\u4e0b\u4f60\u7684\u60f3\u6cd5\uff0c\u5206\u4eab\u4f60\u7684\u5fc3\u5f97\uff0c\u6216\u8005\u6253\u4e2a\u62db\u547c\u3002',
+        'guestbook.empty': '\u8fd8\u6ca1\u6709\u7559\u8a00\uff0c\u6210\u4e3a\u7b2c\u4e00\u4e2a\u7559\u8a00\u7684\u4eba\u5427\uff01',
+        // Modal
+        'modal.title': '\u7559\u8a00',
+        'modal.name.placeholder': '\u4f60\u7684\u540d\u5b57\uff08\u53ef\u9009\uff09',
+        'modal.content.placeholder': '\u5728\u8fd9\u91cc\u5199\u4e0b\u4f60\u7684\u7559\u8a00...',
+        'modal.submit': '\u53d1\u9001\u7559\u8a00',
+        // Interact buttons
+        'interact.like': '\u559c\u6b22',
+        'interact.thumb': '\u70b9\u8d5e',
+        'interact.chat': '\u7559\u8a00',
+        // Footer
+        'footer.desc': '\u56fd\u9632\u79d1\u5927\u7814\u7a76\u8005\uff0c\u70ed\u8877\u4e8e\u56e0\u679c\u63a8\u65ad\u3001AI \u548c\u5f00\u6e90\u3002\u67b6\u8d77\u7406\u8bba\u4e0e\u5b9e\u8df5\u7684\u6865\u6881\u3002',
+        'footer.links': '\u94fe\u63a5',
+        'footer.external': '\u5916\u90e8\u94fe\u63a5',
+        'footer.scholar': '\u8c37\u6b4c\u5b66\u672f',
+        'footer.csdn': 'CSDN \u535a\u5ba2',
+        'footer.xhs': '\u5c0f\u7ea2\u4e66',
+        'footer.email': '\u90ae\u7bb1',
+        'footer.copyright': '\u00a9 2024\u20132026 \u6bdb\u97f5\u6b23\u3002\u4fdd\u7559\u6240\u6709\u6743\u5229\u3002',
+        // Misc tooltips
+        'lang.toggle': '\u5207\u6362\u8bed\u8a00',
+        'recommend.refresh': '\u5237\u65b0',
+        'scroll.top': '\u56de\u5230\u9876\u90e8',
+      }
+    };
+
+    let currentLang = localStorage.getItem('site-lang') || 'en';
+    const langToggleBtn = document.getElementById('langToggle');
+    const langLabelEl = document.getElementById('langLabel');
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('site-lang', lang);
+      document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+
+      // Update toggle button label
+      langLabelEl.textContent = lang === 'zh' ? 'EN' : '\u4e2d';
+
+      const t = translations[lang];
+      if (!t) return;
+
+      // Update text content
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key] !== undefined) {
+          el.textContent = t[key];
+        }
+      });
+
+      // Update innerHTML (for elements with inline HTML like <strong>)
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (t[key] !== undefined) {
+          el.innerHTML = t[key];
+        }
+      });
+
+      // Update placeholders
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (t[key] !== undefined) {
+          el.placeholder = t[key];
+        }
+      });
+
+      // Update titles (tooltips)
+      document.querySelectorAll('[data-i18n-title]').forEach(el => {
+        const key = el.getAttribute('data-i18n-title');
+        if (t[key] !== undefined) {
+          el.title = t[key];
+        }
+      });
+
+      // Update recommend meta suffix
+      updateRecommendMeta();
+
+      // Update guestbook empty message if visible
+      if (messages.length === 0) {
+        renderMessages();
+      }
+    }
+
+    function updateRecommendMeta() {
+      const metaEl = document.getElementById('recommendMeta');
+      if (metaEl && lastIndex >= 0) {
+        const a = blogArticles[lastIndex];
+        const suffix = translations[currentLang]['recommend.meta.suffix'] || 'From CSDN Blog';
+        metaEl.textContent = a.category + '  \u00b7  ' + suffix;
+      }
+    }
+
+    // Override showRandomArticle to respect current language
+    const origShowRandom = showRandomArticle;
+    showRandomArticle = function() {
+      origShowRandom();
+      updateRecommendMeta();
+    };
+
+    langToggleBtn.addEventListener('click', () => {
+      const newLang = currentLang === 'en' ? 'zh' : 'en';
+      applyLanguage(newLang);
+    });
+
+    // Apply saved language on load
+    if (currentLang !== 'en') {
+      applyLanguage(currentLang);
+    } else {
+      // Set the initial label for en mode
+      langLabelEl.textContent = '\u4e2d';
+    }
+  </script>
+
+</body>
+</html>
